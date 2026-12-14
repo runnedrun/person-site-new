@@ -76,6 +76,20 @@ const withMDX = createMDX({
   // Add markdown plugins here, as desired
 })
 
+if (
+  process.env.NODE_ENV === "production" &&
+  !process.env.FIREBASE_AUTH_EMULATOR_HOST
+) {
+  const missing = ["FIREBASE_PRIVATE_KEY", "FIREBASE_CLIENT_EMAIL"].filter(
+    (name) => !process.env[name]
+  )
+  if (missing.length > 0) {
+    throw new Error(
+      `Missing required env var(s) for production build: ${missing.join(", ")}`
+    )
+  }
+}
+
 if (process.env.NODE_ENV === "production") {
   module.exports = withMDX(
     withSentryConfig(nextConfig, {
