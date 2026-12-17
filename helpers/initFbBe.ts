@@ -1,7 +1,11 @@
 import { cert, getApps, initializeApp } from "firebase-admin/app"
 
 export const getFbPrivateKey = () => {
-  return JSON.parse(process.env.FIREBASE_PRIVATE_KEY as string).privateKey
+  const raw = process.env.FIREBASE_PRIVATE_KEY
+  if (!raw) {
+    throw new Error("FIREBASE_PRIVATE_KEY is not set")
+  }
+  return JSON.parse(raw).privateKey
 }
 
 export const getBeAppNext = () => {
